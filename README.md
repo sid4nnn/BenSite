@@ -1,6 +1,10 @@
 # Ben Damti Portfolio
 
-Static Vite + React + TypeScript portfolio site based on the original `portfolio-demo-v10-fullscreen copy.html` mockup. The HTML file is kept unchanged as the visual/behavioral backup source.
+My personal portfolio, built with React, TypeScript, and Vite. It brings together my background, selected software projects, and contact information.
+
+[Visit the live portfolio](https://www.bendamti.dev/)
+
+![Ben Damti's portfolio home screen](docs/portfolio.webp)
 
 ## Install
 
