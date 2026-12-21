@@ -5,8 +5,7 @@ const LOADER_LINES = [
   '> initializing portfolio...',
   '> loading profile: ben damti',
   '> role: software engineer',
-  '> cooking up',
-  '> building thoughtful digital products',
+  '> loading iOS and web projects',
   '> system ready',
 ];
 

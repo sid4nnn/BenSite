@@ -25,6 +25,14 @@ export default function App() {
 
   const activeIndex = useMemo(() => views.indexOf(activeView), [activeView]);
 
+  // Only the visible panel should participate in keyboard navigation.
+  useEffect(() => {
+    for (const view of views) {
+      const panel = panelRefs.current[view];
+      if (panel) panel.inert = view !== activeView;
+    }
+  }, [activeView]);
+
   const showView = useCallback((nextView: ViewId, shouldResetScroll = true) => {
     setActiveView(nextView);
 

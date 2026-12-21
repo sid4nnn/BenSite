@@ -51,8 +51,8 @@ npm run lint
 
 - Social links and email: `src/data/siteContent.ts`
 - About text, skills, languages, technologies, and work areas: `src/data/siteContent.ts`
-- Project titles, descriptions, links, and future asset paths: `src/data/siteContent.ts`
+- Project titles, descriptions, technologies, links, and artwork: `src/data/siteContent.ts`
 
-## Adding Project Assets Later
+## Adding a project
 
-Place future project images in `assets/`, import them in `src/data/siteContent.ts`, then assign each imported image to the project's `assetPath`. The current placeholder visuals are intentional and preserve the mockup direction until real assets are added.
+Add 16:9 artwork to `assets/` and import it in `src/data/siteContent.ts`. Add a project to the list in display order and set `assetPath` to the imported image. The first entry in `links` opens when a visitor clicks the card. Additional links open independently.

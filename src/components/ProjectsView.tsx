@@ -25,43 +25,30 @@ export function ProjectsView({ panelRef }: ProjectsViewProps) {
   );
 }
 
-type ProjectCardProps = {
-  project: Project;
-};
-
-function ProjectCard({ project }: ProjectCardProps) {
-  const cardContent = (
-    <>
-      <div className="project-media" aria-label={`${project.title} project artwork`}>
-        {project.assetPath ? (
-          <img src={project.assetPath} alt="" />
-        ) : (
-          // Keep this placeholder until adding the project asset in assets/.
-          <span aria-hidden="true" />
-        )}
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="project-card">
+      <div className="project-media">
+        <img className={project.hasWordmark ? 'symbol-only' : undefined} src={project.assetPath} alt="" />
       </div>
       <div className="project-body">
-        <div className="project-title-row">
-          <h2>{project.title}</h2>
-          {project.status ? <span className="project-status">{project.status}</span> : null}
-        </div>
+        <h2>{project.title}</h2>
+        <span className="project-stack">{project.stack}</span>
         <p>{project.description}</p>
-        {project.link ? (
-          <div className="project-arrow" aria-hidden="true">
-            →
-          </div>
-        ) : null}
+        <div className="project-links">
+          {project.links.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              aria-label={`${label} for ${project.title}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       </div>
-    </>
+    </article>
   );
-
-  if (project.link) {
-    return (
-      <a className="project-card project-card-link" href={project.link} target="_blank" rel="noopener noreferrer">
-        {cardContent}
-      </a>
-    );
-  }
-
-  return <article className="project-card project-card-static">{cardContent}</article>;
 }

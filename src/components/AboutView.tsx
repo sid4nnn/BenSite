@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { siteContent } from '../data/siteContent';
 
 type AboutViewProps = {
@@ -6,6 +7,7 @@ type AboutViewProps = {
 
 export function AboutView({ panelRef }: AboutViewProps) {
   const { about, hero } = siteContent;
+  const detailsRef = useRef<HTMLElement>(null);
 
   return (
     <section ref={panelRef} className="view-panel about-panel" data-view="about" aria-label="About">
@@ -16,11 +18,24 @@ export function AboutView({ panelRef }: AboutViewProps) {
               {hero.prefix} <strong>{hero.name}</strong>{hero.suffix}
             </p>
             <p className="intro-line intro-line-subtitle">{hero.subtitle}</p>
+            <button
+              type="button"
+              className="about-more"
+              onClick={() => {
+                detailsRef.current?.focus({ preventScroll: true });
+                detailsRef.current?.scrollIntoView({
+                  block: 'start',
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                });
+              }}
+            >
+              More about me <span aria-hidden="true">↓</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <section className="about-details" aria-label="Personal information and skills">
+      <section ref={detailsRef} tabIndex={-1} className="about-details" aria-label="Personal information and skills">
         <div className="about-inner">
           <p className="section-kicker">{about.kicker}</p>
           <p className="about-lead">{about.headline}</p>
