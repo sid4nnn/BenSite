@@ -28,6 +28,7 @@ export const views: ViewId[] = ['about', 'projects', 'contact'];
 
 export const siteContent = {
   ownerName: 'Ben Damti',
+  cvUrl: '/Ben-Damti-CV.pdf',
   topLabel: '',
   hero: {
     prefix: 'I’m',

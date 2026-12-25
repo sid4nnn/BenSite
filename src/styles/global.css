@@ -321,25 +321,56 @@ button, input, textarea, select { font: inherit; }
   margin-top: 4px;
 }
 
-.about-more {
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 22px;
+}
+
+.intro-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cv-link {
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(248,246,241,.96);
+  box-shadow: 0 6px 18px rgba(28,28,28,.12);
+  text-shadow: none;
+}
+
+.cv-link:hover,
+.cv-link:focus-visible {
+  background: #fff;
+}
+
+.about-more {
   padding: 12px;
   border: 0;
   background: transparent;
-  font-size: 14px;
-  font-weight: 600;
   color: white;
   text-shadow: 0 1px 6px rgba(0,0,0,.6);
   cursor: pointer;
 }
 
-.about-more:hover {
+.about-more:hover,
+.contact-header a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.about-more span {
-  margin-left: 5px;
+.contact-header a {
+  white-space: nowrap;
+  color: #fff;
 }
 
 .about-details {

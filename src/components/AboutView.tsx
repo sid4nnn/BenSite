@@ -18,19 +18,30 @@ export function AboutView({ panelRef }: AboutViewProps) {
               {hero.prefix} <strong>{hero.name}</strong>{hero.suffix}
             </p>
             <p className="intro-line intro-line-subtitle">{hero.subtitle}</p>
-            <button
-              type="button"
-              className="about-more"
-              onClick={() => {
-                detailsRef.current?.focus({ preventScroll: true });
-                detailsRef.current?.scrollIntoView({
-                  block: 'start',
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-                });
-              }}
-            >
-              More about me <span aria-hidden="true">↓</span>
-            </button>
+            <div className="intro-actions">
+              <a
+                className="cv-link"
+                href={siteContent.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View CV (PDF, opens in a new tab)"
+              >
+                View CV <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                className="about-more"
+                onClick={() => {
+                  detailsRef.current?.focus({ preventScroll: true });
+                  detailsRef.current?.scrollIntoView({
+                    block: 'start',
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                  });
+                }}
+              >
+                More about me <span aria-hidden="true">↓</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

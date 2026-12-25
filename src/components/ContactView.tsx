@@ -14,7 +14,10 @@ export function ContactView({ panelRef }: ContactViewProps) {
           <div className="contact-header">
             <p className="section-kicker">Contact</p>
             <h1>{contact.heading}</h1>
-            <p>{contact.intro}</p>
+            <p>
+              {contact.intro}{' '}
+              <a href={siteContent.cvUrl} download>Download CV (PDF)</a>
+            </p>
           </div>
 
           <div className="contact-links" aria-label="Social links">

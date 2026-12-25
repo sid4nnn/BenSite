@@ -49,6 +49,7 @@ npm run lint
 
 ## Editing Content
 
+- Replace `public/Ben-Damti-CV.pdf` to update both the homepage preview and the Contact download.
 - Social links and email: `src/data/siteContent.ts`
 - About text, skills, languages, technologies, and work areas: `src/data/siteContent.ts`
 - Project titles, descriptions, technologies, links, and artwork: `src/data/siteContent.ts`
